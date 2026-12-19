@@ -31,3 +31,26 @@
   var secao = document.querySelector("[data-recentes]");
   if (secao && mostrados > 0) secao.hidden = false;
 })();
+
+// Publicações: filtro por tema, só com os temas que já têm publicação no ar.
+(function () {
+  var barra = document.querySelector("[data-filtro]");
+  if (!barra) return;
+  var posts = [].slice.call(document.querySelectorAll(".posts .post")).filter(function (p) { return !p.hidden; });
+  var temas = [];
+  posts.forEach(function (p) { var t = p.getAttribute("data-tema"); if (temas.indexOf(t) < 0) temas.push(t); });
+  if (temas.length < 2) return;
+  function botao(nome, tema) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = nome; b.setAttribute("aria-pressed", tema === null ? "true" : "false");
+    b.addEventListener("click", function () {
+      [].forEach.call(barra.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      posts.forEach(function (p) { p.hidden = tema !== null && p.getAttribute("data-tema") !== tema; });
+    });
+    barra.appendChild(b);
+  }
+  botao("Todos", null);
+  temas.forEach(function (t) { botao(t, t); });
+  barra.hidden = false;
+})();

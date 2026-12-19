@@ -22,7 +22,7 @@ a:hover{color:#00618c}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;flex-wrap:wrap}
 .marca{display:block;padding:14px 0;text-decoration:none}
 .marca img{height:46px;width:auto}
-.menu{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0 0 0 0}
+.menu{display:flex;gap:2px;flex-wrap:wrap;list-style:none;margin:0;padding:0 0 0 0}
 .menu a{display:block;padding:10px 12px;font-weight:700;font-size:16px;text-decoration:none;color:var(--tinta);border-radius:8px}
 .menu a:hover{background:var(--fundo-2);color:var(--tinta)}
 .menu a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--azul);border-radius:0}
@@ -73,7 +73,7 @@ p{margin:0 0 1em}
 .temas h3{margin-bottom:8px}
 .temas p{margin:0;font-size:16px}
 
-.temas.redes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.temas.redes{grid-template-columns:repeat(4,minmax(0,1fr))}
 .temas.redes .acoes{margin-top:16px}
 .temas.redes .btn{font-size:16px;padding:12px 16px}
 
@@ -106,6 +106,24 @@ p{margin:0 0 1em}
 .recentes a:hover{border-color:var(--azul)}
 .recentes img{border-radius:8px;border:1px solid var(--linha);margin-bottom:14px}
 .recentes strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.05rem;line-height:1.25;color:var(--tinta);display:block}
+
+/* preço, filtro e perguntas */
+.preco{font-family:"Archivo Black",sans-serif;font-size:1.5rem;color:var(--tinta);margin:4px 0 14px}
+.preco span{font-family:"Lato",sans-serif;font-size:15px;font-weight:700;color:var(--suave);margin-left:6px}
+.filtro{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filtro button{font:700 15px "Lato",sans-serif;padding:9px 14px;border-radius:999px;border:2px solid var(--linha);background:#fff;color:var(--tinta);cursor:pointer}
+.filtro button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.faqs{max-width:860px;margin-left:auto;margin-right:auto}
+.faqs h2{font-size:1.5rem;margin:40px 0 16px}
+.faqs h2:first-child{margin-top:0}
+.faq{border:1px solid var(--linha);border-radius:12px;margin-bottom:12px;background:#fff}
+.faq summary{cursor:pointer;padding:18px 52px 18px 22px;font-weight:700;color:var(--tinta);font-size:1.08rem;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:22px;top:12px;font-family:"Archivo Black",sans-serif;font-size:1.5rem;color:var(--azul)}
+.faq[open] summary::after{content:"–"}
+.faq > div{padding:0 22px 20px}
+.faq p{font-size:17px}
+.faq .base{font-size:15.5px;color:var(--suave);margin-bottom:.5em}
 
 /* acesso */
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
