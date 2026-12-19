@@ -54,3 +54,23 @@
   temas.forEach(function (t) { botao(t, t); });
   barra.hidden = false;
 })();
+
+// Notícias da Receita Federal: lista gravada pela rotina diária em noticias.json (mesmo site, sem serviço externo).
+(function () {
+  var secao = document.querySelector("[data-noticias]");
+  if (!secao || !window.fetch) return;
+  var meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  fetch("noticias.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.noticias || !d.noticias.length) return;
+    var ul = secao.querySelector(".noticias");
+    d.noticias.slice(0, 6).forEach(function (n) {
+      var p = n.data.split("-");
+      var li = document.createElement("li"), a = document.createElement("a"), f = document.createElement("span"), t = document.createElement("strong");
+      a.href = n.link; a.target = "_blank"; a.rel = "noopener";
+      f.className = "ficha"; f.textContent = Number(p[2]) + " de " + meses[Number(p[1]) - 1] + " de " + p[0] + " · Receita Federal";
+      t.textContent = n.titulo;
+      a.appendChild(f); a.appendChild(t); li.appendChild(a); ul.appendChild(li);
+    });
+    secao.hidden = false;
+  }).catch(function () {});
+})();

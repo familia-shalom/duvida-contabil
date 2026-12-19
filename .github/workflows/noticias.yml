@@ -1,0 +1,21 @@
+name: Notícias da Receita Federal
+on:
+  schedule:
+    - cron: "0 10,16,22 * * *"   # 7h, 13h e 19h de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/noticias.py noticias.json
+      - run: |
+          if [ -n "$(git status --porcelain noticias.json)" ]; then
+            git config user.name "Dúvida Contábil (rotina)"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add noticias.json
+            git commit -m "Notícias da Receita Federal: atualização automática"
+            git push
+          fi
