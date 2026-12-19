@@ -73,6 +73,10 @@ p{margin:0 0 1em}
 .temas h3{margin-bottom:8px}
 .temas p{margin:0;font-size:16px}
 
+.temas.redes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.temas.redes .acoes{margin-top:16px}
+.temas.redes .btn{font-size:16px;padding:12px 16px}
+
 /* manuais */
 .manuais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .manual{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:26px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start}
@@ -124,7 +128,7 @@ p{margin:0 0 1em}
 @media (max-width:900px){
   .abre .wrap,.sobre,.rodape .wrap{grid-template-columns:minmax(0,1fr)}
   .abre .simbolo{max-width:120px;justify-self:start;order:-1}
-  .temas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .temas,.temas.redes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .manuais,.duas,.passos{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:620px){
@@ -135,7 +139,7 @@ p{margin:0 0 1em}
   .marca img{height:40px}
   .menu{gap:2px;margin-left:-10px}
   .menu a{padding:8px 10px;font-size:15px}
-  .temas{grid-template-columns:minmax(0,1fr)}
+  .temas,.temas.redes{grid-template-columns:minmax(0,1fr)}
   .manual,.manual--largo{grid-template-columns:minmax(0,1fr);padding:22px}
   .manual img{max-width:170px}
   .btn{width:100%;text-align:center}
