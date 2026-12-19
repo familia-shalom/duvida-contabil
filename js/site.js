@@ -14,3 +14,20 @@
     }
   });
 })();
+
+// Publicações: cada uma aparece a partir da sua data de saída.
+(function () {
+  var agora = new Date();
+  var visiveis = 0;
+  document.querySelectorAll(".posts [data-publica]").forEach(function (el) {
+    if (new Date(el.getAttribute("data-publica")) <= agora) { el.hidden = false; visiveis++; }
+  });
+  var vazio = document.querySelector("[data-sem-posts]");
+  if (vazio && visiveis === 0) vazio.hidden = false;
+  var mostrados = 0;
+  document.querySelectorAll(".recentes [data-publica]").forEach(function (el) {
+    if (mostrados < 3 && new Date(el.getAttribute("data-publica")) <= agora) { el.hidden = false; mostrados++; }
+  });
+  var secao = document.querySelector("[data-recentes]");
+  if (secao && mostrados > 0) secao.hidden = false;
+})();

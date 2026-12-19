@@ -92,6 +92,21 @@ p{margin:0 0 1em}
 .lista li{margin-bottom:6px}
 .lista li::marker{color:var(--azul)}
 
+/* publicações */
+[hidden]{display:none !important}
+.posts{display:grid;gap:28px}
+.post{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:32px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;scroll-margin-top:100px}
+.post img{border-radius:8px;border:1px solid var(--linha)}
+.post h2{font-size:clamp(1.35rem,2.8vw,1.75rem);margin:0 0 16px}
+.post .ficha,.recentes .ficha{font-size:15px;color:var(--suave);font-weight:700;margin:0 0 10px;display:block}
+.post p{font-size:17px}
+.post p:last-child{margin-bottom:0}
+.recentes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.recentes a{display:block;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px;text-decoration:none;height:100%}
+.recentes a:hover{border-color:var(--azul)}
+.recentes img{border-radius:8px;border:1px solid var(--linha);margin-bottom:14px}
+.recentes strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.05rem;line-height:1.25;color:var(--tinta);display:block}
+
 /* acesso */
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .cartao{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:30px}
@@ -130,6 +145,8 @@ p{margin:0 0 1em}
   .abre .simbolo{max-width:120px;justify-self:start;order:-1}
   .temas,.temas.redes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .manuais,.duas,.passos{grid-template-columns:minmax(0,1fr)}
+  .post{grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px}
+  .recentes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:620px){
   body{font-size:17px}
@@ -143,5 +160,8 @@ p{margin:0 0 1em}
   .manual,.manual--largo{grid-template-columns:minmax(0,1fr);padding:22px}
   .manual img{max-width:170px}
   .btn{width:100%;text-align:center}
+  .post{grid-template-columns:minmax(0,1fr)}
+  .post img{max-width:260px}
+  .recentes{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
