@@ -2,6 +2,6 @@
 window.DC = {
   hotmart: {
     cnpj: "https://pay.hotmart.com/O109060157O",
-    irpf: ""
+    irpf: "https://pay.hotmart.com/W109064386A"
   }
 };
