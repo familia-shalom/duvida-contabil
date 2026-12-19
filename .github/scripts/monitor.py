@@ -62,12 +62,23 @@ def checar_compra(textos):
             st, txt = baixar(url)
             if st != 200:
                 falhas.append(f"Hotmart {url}: HTTP {st}")
-            elif nome not in txt or PRECO not in txt:
+            elif nome not in txt:
                 tit = re.search(r"<title>(.*?)</title>", txt, re.S)
-                falhas.append(f"Hotmart {url}: página sem o nome do manual ou sem R$ {PRECO} "
-                              f"(título: {tit.group(1).strip()[:80] if tit else '-'}; {len(txt)} caracteres)")
+                falhas.append(f"Hotmart {url}: página sem o nome do manual "
+                              f"(título: {tit.group(1).strip()[:80] if tit else '-'})")
             else:
-                ok.append(f"Hotmart: {nome}, R$ {PRECO}")
+                # O servidor do GitHub fica fora do Brasil e o Hotmart pode mostrar o preço
+                # convertido. Só é falha se a página mostrar reais com outro valor.
+                m = re.search(r'data-testid="product-price"[^>]*>([^<]+)<', txt)
+                preco = m.group(1).strip() if m else ""
+                if not preco:
+                    falhas.append(f"Hotmart {url}: preço não encontrado na página")
+                elif "R$" in preco and PRECO not in preco:
+                    falhas.append(f"Hotmart {url}: preço mudou para {preco} (esperado R$ {PRECO})")
+                elif "R$" in preco:
+                    ok.append(f"Hotmart: {nome}, {preco}")
+                else:
+                    ok.append(f"Hotmart: {nome}, à venda (preço mostrado ao servidor no exterior: {preco})")
         except Exception as e:
             falhas.append(f"Hotmart {url}: {e}")
 
