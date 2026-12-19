@@ -1,7 +1,7 @@
 // Links de compra no Hotmart. Enquanto estiverem vazios, o botão aparece como "em breve".
 window.DC = {
   hotmart: {
-    cnpj: "",
+    cnpj: "https://pay.hotmart.com/O109060157O",
     irpf: ""
   }
 };
