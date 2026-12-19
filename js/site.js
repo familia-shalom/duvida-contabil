@@ -30,6 +30,16 @@
   });
   var secao = document.querySelector("[data-recentes]");
   if (secao && mostrados > 0) secao.hidden = false;
+  // Destaque: o post mais recente já publicado; sem post, fica o manual de reserva.
+  var destaques = document.querySelectorAll("[data-destaque]");
+  for (var i = 0; i < destaques.length; i++) {
+    if (new Date(destaques[i].getAttribute("data-publica")) <= agora) {
+      destaques[i].hidden = false;
+      var reserva = document.querySelector("[data-destaque-reserva]");
+      if (reserva) reserva.hidden = true;
+      break;
+    }
+  }
 })();
 
 // Publicações: filtro por tema, só com os temas que já têm publicação no ar.
