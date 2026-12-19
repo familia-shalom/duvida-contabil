@@ -15,7 +15,7 @@ import urllib.request
 from datetime import datetime, timezone, date
 
 SITE = "https://duvidacontabil.com.br/"
-UA = {"User-Agent": "Mozilla/5.0 (DuvidaContabil monitor)"}
+UA = {"User-Agent": "Mozilla/5.0 (DuvidaContabil monitor)", "Accept-Language": "pt-BR,pt;q=0.9"}
 PAGINAS = ["", "manuais.html", "publicacoes.html", "duvidas.html", "links.html", "sobre.html",
            "contato.html", "area-do-cliente.html", "privacidade.html", "sitemap.xml", "robots.txt",
            "noticias.json", "google15d209a02f15431a.html"]
@@ -63,7 +63,9 @@ def checar_compra(textos):
             if st != 200:
                 falhas.append(f"Hotmart {url}: HTTP {st}")
             elif nome not in txt or PRECO not in txt:
-                falhas.append(f"Hotmart {url}: página sem o nome do manual ou sem R$ {PRECO}")
+                tit = re.search(r"<title>(.*?)</title>", txt, re.S)
+                falhas.append(f"Hotmart {url}: página sem o nome do manual ou sem R$ {PRECO} "
+                              f"(título: {tit.group(1).strip()[:80] if tit else '-'}; {len(txt)} caracteres)")
             else:
                 ok.append(f"Hotmart: {nome}, R$ {PRECO}")
         except Exception as e:
