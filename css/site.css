@@ -153,6 +153,8 @@ p{margin:0 0 1em}
 .texto{max-width:68ch}
 .texto h2{margin:44px 0 14px;font-size:1.6rem}
 .texto h2:first-child{margin-top:0}
+.texto h3{margin:26px 0 10px;font-size:1.15rem}
+.aviso p + p{margin-top:.7em}
 .sobre{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:56px;align-items:start}
 .ficha-autor{background:var(--fundo-2);border-radius:16px;padding:28px;font-size:16.5px}
 .ficha-autor h3{margin-bottom:12px}
