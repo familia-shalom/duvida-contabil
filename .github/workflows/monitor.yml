@@ -1,0 +1,23 @@
+name: Monitor semanal do site
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # segunda-feira, 9h de Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: monitor
+        run: python3 .github/scripts/monitor.py
+        continue-on-error: true
+      - name: Abrir aviso se algo falhou
+        if: steps.monitor.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Monitor do site: conferir ($(date -u +%d/%m/%Y))"
+          gh issue create --title "$titulo" --body-file relatorio.md
