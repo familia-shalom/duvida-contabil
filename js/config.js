@@ -4,6 +4,7 @@ window.DC = {
     cnpj: "https://pay.hotmart.com/O109060157O",
     irpf: "https://pay.hotmart.com/W109064386A",
     dentista: "https://pay.hotmart.com/J109082554O",
-    medico: "https://pay.hotmart.com/O109083658Y"
+    medico: "https://pay.hotmart.com/O109083658Y",
+    advogado: "https://pay.hotmart.com/Y109087036S"
   }
 };
