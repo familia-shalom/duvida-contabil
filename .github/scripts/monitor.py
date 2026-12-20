@@ -23,6 +23,7 @@ CHECKOUT = {
     "https://pay.hotmart.com/O109060157O": "Manual Técnico do CNPJ da Pessoa Física",
     "https://pay.hotmart.com/W109064386A": "Manual Técnico do Imposto de Renda da Pessoa Física 2027",
     "https://pay.hotmart.com/J109082554O": "Manual Prático do Dentista Autônomo 2027",
+    "https://pay.hotmart.com/O109083658Y": "Manual Prático do Médico Autônomo 2027",
 }
 PRECO = "9,90"
 NOTICIA_MAX_DIAS = 10

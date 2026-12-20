@@ -3,6 +3,7 @@ window.DC = {
   hotmart: {
     cnpj: "https://pay.hotmart.com/O109060157O",
     irpf: "https://pay.hotmart.com/W109064386A",
-    dentista: "https://pay.hotmart.com/J109082554O"
+    dentista: "https://pay.hotmart.com/J109082554O",
+    medico: "https://pay.hotmart.com/O109083658Y"
   }
 };
