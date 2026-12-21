@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://duvidacontabil.com.br/area-do-cliente.html">
 <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=202612211603">
+<link rel="stylesheet" href="css/site.css?v=202612211707">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -32,16 +32,54 @@
     <p class="lead">Se você é cliente do contador Manoel Ferreira Junior, os manuais ficam disponíveis para você nesta área, sem custo adicional.</p>
   </div>
 </section>
-<section class="secao secao--cinza" style="padding-top:48px">
+<section class="secao" style="padding-top:8px">
   <div class="wrap">
-    <h2>Como funciona</h2>
-    <p class="intro">O acesso é liberado pessoalmente, cliente por cliente.</p>
-    <ol class="passos">
-      <li><h3>Você se cadastra</h3><p>Informa o seu nome, o CPF ou CNPJ e o e-mail, e cria uma senha.</p></li>
-      <li><h3>O cadastro é conferido</h3><p>O pedido chega ao Manoel, que confirma se você é cliente e libera o acesso.</p></li>
-      <li><h3>Você entra e lê</h3><p>Com o acesso liberado, os manuais ficam disponíveis para leitura e para baixar.</p></li>
-    </ol>
-    <div class="aviso"><p><strong>Cadastro em implantação.</strong> A área do cliente está sendo preparada e ainda não recebe cadastros. Se você é cliente e precisa de um manual agora, fale com o escritório.</p><p>Quando o cadastro for aberto, serão pedidos nome ou razão social, CPF ou CNPJ, e-mail e senha, só para conferir se você é cliente e liberar o acesso. Os detalhes estarão na <a href="privacidade.html">política de privacidade</a>.</p></div>
+    <p class="retorno" id="aviso-geral" hidden></p>
+    <div class="caixa" id="caixa">
+      <div id="tela-entrar">
+        <h2 style="font-size:1.4rem;margin-bottom:6px">Entrar</h2>
+        <p class="dica" style="margin:0 0 18px">O seu cadastro já foi feito pelo escritório. No primeiro acesso, use a senha provisória que você recebeu.</p>
+        <form id="form-entrar" novalidate>
+          <div class="campo"><label for="ent-documento">CPF ou CNPJ</label><input type="text" id="ent-documento" inputmode="text" autocomplete="username" maxlength="18" placeholder="00.000.000/0000-00" required></div>
+          <div class="campo"><label for="ent-senha">Senha</label><input type="password" id="ent-senha" autocomplete="current-password" required></div>
+          <button class="btn" type="submit">Entrar</button>
+          <p class="dica" style="margin-top:14px">Esqueceu a senha ou não recebeu a provisória? <a href="https://wa.me/5511930280003" target="_blank" rel="noopener">Fale com o escritório pelo WhatsApp</a>.</p>
+          <p class="retorno" id="ret-entrar" hidden></p>
+        </form>
+      </div>
+
+      <div id="tela-trocar" hidden>
+        <h2 class="boas-vindas">Olá, <span data-nome></span>.</h2>
+        <p>Este é o seu primeiro acesso. Para sua segurança, crie agora uma senha só sua, no lugar da senha provisória.</p>
+        <form id="form-trocar" novalidate>
+          <div class="campo"><label for="nova-senha">Nova senha</label><input type="password" id="nova-senha" autocomplete="new-password" minlength="8" required><p class="dica">Pelo menos 8 caracteres.</p></div>
+          <div class="campo"><label for="nova-senha2">Repita a nova senha</label><input type="password" id="nova-senha2" autocomplete="new-password" required></div>
+          <button class="btn" type="submit">Salvar a nova senha</button>
+          <p class="retorno" id="ret-trocar" hidden></p>
+        </form>
+      </div>
+
+      <div id="tela-liberado" hidden>
+        <h2 class="boas-vindas">Olá, <span data-nome></span>, seja muito bem-vindo ao Dúvida Contábil.</h2>
+        <p>Os manuais abaixo são de uso do cliente. Os links de download valem por 10 minutos; se expirarem, recarregue a página.</p>
+        <ul class="produtos" id="lista-manuais"></ul>
+        <button type="button" class="btn btn--claro" data-sair>Sair</button>
+      </div>
+
+      <div id="tela-bloqueado" hidden>
+        <h2 class="boas-vindas">Olá, <span data-nome></span>.</h2>
+        <p>O seu acesso está suspenso no momento. Se houver engano, <a href="https://wa.me/5511930280003" target="_blank" rel="noopener">fale com o escritório</a>.</p>
+        <button type="button" class="btn btn--claro" data-sair>Sair</button>
+      </div>
+
+      <div id="tela-admin" hidden>
+        <h2 style="font-size:1.4rem;margin-bottom:6px">Clientes da área</h2>
+        <p id="resumo-admin"></p>
+        <div style="overflow-x:auto"><table class="tabela"><thead><tr><th>Nome</th><th>CPF/CNPJ</th><th>Primeiro acesso</th><th>Situação</th><th></th></tr></thead><tbody id="linhas-clientes"></tbody></table></div>
+        <p style="margin-top:18px"><button type="button" class="btn btn--claro" data-sair>Sair</button></p>
+      </div>
+    </div>
+    <p class="dica" style="max-width:560px;margin-top:14px">Ao entrar, você usa o CPF ou CNPJ e a senha só para acessar os manuais. Saiba mais na <a href="privacidade.html">política de privacidade</a>.</p>
   </div>
 </section>
 <section class="secao">
@@ -75,7 +113,9 @@
     <p class="fim">© 2026 Dúvida Contábil. Todos os direitos reservados.</p>
   </div>
 </footer>
-<script src="js/config.js?v=202612211603"></script>
-<script src="js/site.js?v=202612211603"></script>
+<script src="js/config.js?v=202612211707"></script>
+<script src="js/site.js?v=202612211707"></script>
+<script src="js/cliente-config.js?v=202612211707"></script>
+<script src="js/cliente.js?v=202612211707"></script>
 </body>
 </html>

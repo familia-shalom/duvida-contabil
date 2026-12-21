@@ -209,3 +209,31 @@ p{margin:0 0 1em}
 .noticias a:hover{border-color:var(--azul)}
 .noticias .ficha{font-size:14px;color:var(--suave);font-weight:700;display:block;margin-bottom:4px}
 .noticias strong{color:var(--tinta);font-weight:700;line-height:1.35;display:block}
+.caixa{max-width:560px;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:30px}
+.abas{display:flex;gap:8px;margin-bottom:22px}
+.abas button{flex:1;font:700 16px "Lato",sans-serif;padding:12px;border-radius:10px;border:2px solid var(--linha);background:#fff;color:var(--tinta);cursor:pointer}
+.abas button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-weight:700;color:var(--tinta);font-size:16px;margin-bottom:6px}
+.campo input[type=text],.campo input[type=email],.campo input[type=password]{width:100%;font:400 17px "Lato",sans-serif;padding:13px 14px;border:2px solid var(--linha);border-radius:10px;color:var(--tinta);background:#fff}
+.campo input:focus{outline:none;border-color:var(--azul)}
+.dica{font-size:14.5px;color:var(--suave);margin:6px 0 0}
+.dica--ok{color:#3d7a00;font-weight:700}
+.dica--erro{color:#b3141b;font-weight:700}
+.ciente{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;margin:6px 0 18px}
+.ciente input{width:20px;height:20px;margin-top:3px;flex:none}
+.retorno{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--fundo-2);font-size:16px}
+.retorno--erro{background:#FDECEC;color:#8f1016;font-weight:700}
+.link-botao{background:none;border:0;padding:0;font:inherit;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;cursor:pointer}
+.boas-vindas{font-size:1.45rem;line-height:1.25;margin-bottom:12px}
+.produtos{list-style:none;padding:0;display:grid;gap:16px;margin:20px 0 22px}
+.produtos li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:16px}
+.produtos img{border-radius:4px;box-shadow:0 6px 14px rgba(16,34,46,.18)}
+.produtos h3{font-size:1.05rem;margin-bottom:6px}
+.produtos .ficha{font-size:14.5px;color:var(--suave);font-weight:700;margin:0 0 10px}
+.produtos .btn{font-size:15px;padding:10px 14px}
+.tabela{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:16px}
+.tabela th,.tabela td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linha);vertical-align:middle}
+.tabela th{font-weight:700;color:var(--tinta)}
+.btn--mini{font-size:14px;padding:7px 10px;margin-right:6px}
+.caixa--larga{max-width:none}
