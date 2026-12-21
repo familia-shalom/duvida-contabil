@@ -25,6 +25,7 @@ CHECKOUT = {
     "https://pay.hotmart.com/J109082554O": "Manual Prático do Dentista Autônomo 2027",
     "https://pay.hotmart.com/O109083658Y": "Manual Prático do Médico Autônomo 2027",
     "https://pay.hotmart.com/Y109087036S": "Manual Prático do Advogado Autônomo 2027",
+    "https://pay.hotmart.com/T109094816J": "Manual Prático do Contador Autônomo 2027",
 }
 PRECO = "9,90"
 NOTICIA_MAX_DIAS = 10
