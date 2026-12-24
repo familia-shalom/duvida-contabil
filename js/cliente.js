@@ -2,6 +2,8 @@
 // Entrada com CPF/CNPJ e senha; senha provisória trocada no primeiro acesso.
 // Fala direto com o Supabase, sem biblioteca de terceiros. A sessão fica só nesta aba (sessionStorage) e some ao fechá-la.
 (function () {
+  // A página de entrada não pode ser exibida dentro de outro site.
+  if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) {} document.documentElement.hidden = true; return; }
   var cfg = window.DC_CLIENTE || {};
   var $ = function (s) { return document.querySelector(s); };
   var telas = ["entrar", "trocar", "liberado", "bloqueado", "admin"];
