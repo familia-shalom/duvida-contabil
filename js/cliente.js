@@ -93,11 +93,11 @@
   $("#form-trocar").addEventListener("submit", async function (ev) {
     ev.preventDefault();
     var s1 = $("#nova-senha").value, s2 = $("#nova-senha2").value;
-    if (s1.length < 8) return aviso("#ret-trocar", "A nova senha precisa ter pelo menos 8 caracteres.", true);
+    if (s1.length < 10 || !/[A-Za-z]/.test(s1) || !/[0-9]/.test(s1)) return aviso("#ret-trocar", "A nova senha precisa ter pelo menos 10 caracteres, com letra e número.", true);
     if (s1 !== s2) return aviso("#ret-trocar", "As duas senhas não são iguais.", true);
     aviso("#ret-trocar", "Salvando...");
     var r = await api("/auth/v1/user", { metodo: "PUT", corpo: { password: s1 } });
-    if (!r.ok) return aviso("#ret-trocar", "Não foi possível trocar a senha. Escolha outra senha, diferente da provisória.", true);
+    if (!r.ok) return aviso("#ret-trocar", "Não foi possível trocar a senha. Use pelo menos 10 caracteres, com letra e número, e uma senha diferente da provisória.", true);
     await api("/rest/v1/rpc/senha_trocada", { metodo: "POST", corpo: {} });
     $("#nova-senha").value = $("#nova-senha2").value = ""; aviso("#ret-trocar", ""); estado();
   });
