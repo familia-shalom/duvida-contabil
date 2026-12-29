@@ -2,6 +2,11 @@
  "fonte": "Receita Federal",
  "noticias": [
   {
+   "titulo": "Ministério da Fazenda divulga primeira avaliação dos efeitos econômicos da tributação de remessas internacionais",
+   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
+   "data": "2026-12-28"
+  },
+  {
    "titulo": "Receita Federal abre canal para receber manifestações técnicas de conformidade no âmbito do PNCT 2027",
    "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-canal-para-receber-manifestacoes-tecnicas-de-conformidade-no-ambito-do-pnct-2027",
    "data": "2026-12-24"
@@ -35,11 +40,6 @@
    "titulo": "Receita Federal terá ajuste em sua estrutura organizacional",
    "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-tera-ajuste-em-sua-estrutura-organizacional",
    "data": "2026-12-18"
-  },
-  {
-   "titulo": "Receita Federal esclarece regras cadastrais para produtores rurais de São Paulo e Alagoas",
-   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-esclarece-regras-cadastrais-para-produtores-rurais-de-sao-paulo-e-alagoas",
-   "data": "2026-12-17"
   }
  ]
 }
