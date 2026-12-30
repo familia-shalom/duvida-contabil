@@ -2,6 +2,21 @@
  "fonte": "Receita Federal",
  "noticias": [
   {
+   "titulo": "Receita Federal em Foz do Iguaçu encontra 5,8 mil ampolas de medicamentos escondidas em ônibus de linha regular",
+   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-em-foz-do-iguacu-encontra-5-8-mil-ampolas-de-medicamentos-escondidas-em-onibus-de-linha-regular",
+   "data": "2026-12-29"
+  },
+  {
+   "titulo": "Receita Federal encontra 80 kg de cabelos humanos escondidos em pneus de táxi com placas paraguaias",
+   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-encontra-80-kg-de-cabelos-humanos-escondidos-em-pneus-de-taxi-com-placas-paraguaias",
+   "data": "2026-12-29"
+  },
+  {
+   "titulo": "Receita Federal orienta empresas exportadoras sobre habilitação para suspensão do IBS e da CBS",
+   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-orienta-empresas-exportadoras-sobre-habilitacao-para-suspensao-do-ibs-e-da-cbs",
+   "data": "2026-12-29"
+  },
+  {
    "titulo": "Ministério da Fazenda divulga primeira avaliação dos efeitos econômicos da tributação de remessas internacionais",
    "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
    "data": "2026-12-28"
@@ -25,21 +40,6 @@
    "titulo": "Receita Federal disponibiliza formulário eletrônico para solicitações relacionadas ao Registro Especial de Controle de Papel Imune",
    "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-disponibiliza-formulario-eletronico-para-solicitacoes-relacionadas-ao-registro-especial-de-controle-de-papel-imune",
    "data": "2026-12-23"
-  },
-  {
-   "titulo": "Receita Federal retém ônibus de “turismo” com cerca de R$ 1 milhão em mercadorias irregulares",
-   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-retem-onibus-de-201cturismo201d-com-cerca-de-r-1-milhao-em-mercadorias-irregulares",
-   "data": "2026-12-21"
-  },
-  {
-   "titulo": "Receita Federal abre consulta ao lote residual de restituição do IRPF 2026 nesta terça-feira (22)",
-   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-ao-lote-residual-de-restituicao-do-irpf-2026-nesta-terca-feira-22",
-   "data": "2026-12-18"
-  },
-  {
-   "titulo": "Receita Federal terá ajuste em sua estrutura organizacional",
-   "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-tera-ajuste-em-sua-estrutura-organizacional",
-   "data": "2026-12-18"
   }
  ]
 }
